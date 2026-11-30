@@ -51,6 +51,7 @@
   "homepage": "https://github.com/pixijs/animate",
   "scripts": {
     "build": "xs build",
+    "prepare": "npm run build",
     "docs": "xs docs",
     "release": "xs release",
     "start": "xs serve",
