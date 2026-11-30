@@ -25,6 +25,7 @@ const STYLE_PROPS = {
     t: 'strokeThickness',
     w: 'wordWrap',
     d: 'wordWrapWidth',
+    k: 'boundsHeight',
     l: 'lineHeight',
     h: 'dropShadow',
     c: 'dropShadowColor',
@@ -50,6 +51,17 @@ function isUndefinedOr<T>(value: T, defaultValue: T): T
 
 export class AnimateText extends Text
 {
+
+    /**
+     * The height of the Animate text box
+     * This does not currently impact rendering, as cropping text would be unexpected.
+     * Custom implementations may use this value to control layout or clipping.
+     * Only multi-line text gets a boundsHeight set
+     * 
+     * TODO: consider integrating clipping or dynamic scaling/layout based on boundsHeight. 
+     */
+    public boundsHeight: number;
+
     // **************************
     //     Text methods
     // **************************
@@ -93,6 +105,14 @@ export class AnimateText extends Text
                 delete (style as any)[k];
             }
         }
+
+        //We're overloading the style object to include boundsHeight, so we need to handle it separately.
+        if(style.boundsHeight !== undefined)
+        {
+            this.boundsHeight = style.boundsHeight;
+            delete style.boundsHeight;
+        }
+
         this.style = style as any;
 
         return this;
