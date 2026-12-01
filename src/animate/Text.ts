@@ -26,6 +26,7 @@ const STYLE_PROPS = {
     w: 'wordWrap',
     d: 'wordWrapWidth',
     k: 'boundsHeight',
+    q: 'boundsWidth',
     l: 'lineHeight',
     h: 'dropShadow',
     c: 'dropShadowColor',
@@ -56,11 +57,19 @@ export class AnimateText extends Text
      * The height of the Animate text box
      * This does not currently impact rendering, as cropping text would be unexpected.
      * Custom implementations may use this value to control layout or clipping.
-     * Only multi-line text gets a boundsHeight set
      * 
      * TODO: consider integrating clipping or dynamic scaling/layout based on boundsHeight. 
      */
     public boundsHeight: number;
+    /**
+     * The width of the Animate text box
+     * This does not currently impact rendering, as cropping text would be unexpected.
+     * Custom implementations may use this value to control layout or clipping.
+     * Is equal to style.wordWrapWidth, when it exists, but boundsWidth exists even on single-line text.
+     *
+     * TODO: consider integrating clipping or dynamic scaling/layout based on boundsWidth.
+     */
+    public boundsWidth: number;
 
     // **************************
     //     Text methods
@@ -106,11 +115,16 @@ export class AnimateText extends Text
             }
         }
 
-        //We're overloading the style object to include boundsHeight, so we need to handle it separately.
+        //We're overloading the style object to include boundsHeight and boundsWidth, so we need to handle them separately.
         if(style.boundsHeight !== undefined)
         {
             this.boundsHeight = style.boundsHeight;
             delete style.boundsHeight;
+        }
+        if(style.boundsWidth !== undefined)
+        {
+            this.boundsWidth = style.boundsWidth;
+            delete style.boundsWidth;
         }
 
         this.style = style as any;
